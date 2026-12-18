@@ -5,11 +5,16 @@ DFT-Agent 教师轨迹数据集与质量分析（2026-12-18）。包含 519 条�
 ## 目录
 
 ### trajectories/
-| 文件 | 内容 |
+| 文件/目录 | 内容 |
 | --- | --- |
-| all_519_trajectories.jsonl | **519 条原始教师轨迹**（V1 训练集快照）：messages（含 `<think>` reasoning）+ tools + task_id + score + source + teacher_model |
-| v2_highvalue_298.jsonl | **298 条高价值轨迹**（V2 训练集）：GPT 逐条审查 value>=3 + 6 条稀有覆盖保护 |
-| dropped_233.jsonl | 被剔除的 233 条（含剔除原因字段），留档可复核 |
+| **INDEX.md** | **519 条总索引表**：题目/题型/教师/判分/轮数/GPT 分/是否保留，每条链接到详情与打分说明 |
+| **per_trace/** | **每条轨迹一个目录**（519 个），内含三件套：`trajectory.json`（完整 messages+tools）、`trace.md`（逐轮可读版：思考/动作/工具返回，标注 ✅JOB DONE / ❌QE ERROR）、`score.md`（打分说明：任务判分 + 过程质量指标 + GPT 审查理由 + 筛选规则适用） |
+| INDEX.json | 索引的机器可读版 |
+| all_519_trajectories.jsonl | 519 条合集（V1 快照） |
+| v2_highvalue_298.jsonl | 298 条高价值合集（V2 训练集） |
+| dropped_233.jsonl | 被剔除轨迹合集（含原因字段） |
+
+浏览建议：从 [trajectories/INDEX.md](trajectories/INDEX.md) 进入，点任意一条的"详情"看逐轮过程、"打分"看为什么保留/剔除。
 
 ### scoring/（评分细则）
 | 文件 | 内容 |
